@@ -138,7 +138,7 @@ sqlite3 db/garmin.db "SELECT * FROM coordinates LIMIT 5;"
 
 ```mermaid
 flowchart LR
-    A[Generator (Producer)] -->|"coordinates & locations"| B(Kafka Broker)
+    A[Generator Producer] -->|coordinates & locations| B(Kafka Broker)
     B --> C[Consumer]
     C --> D[(SQLite DB: garmin.db)]
     D --> E[Streamlit App]
